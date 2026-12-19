@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>For you</title>
+<meta name="claude:search" content="A private, password-protected page with a personal letter, a glowing animated flower made of words, and a few messages. Soft rose and plum colors, black stage for the flower.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Lora:ital,wght@0,400;1,400&family=Hind+Siliguri:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg1:#fbe9ef; --bg2:#e9d3f0; --ink:#3b2140; --soft:#7a5a80; --rose:#c24f6e; --paper:#fffafb; --line:#ecd2dc; --env:#f3c9d5; --env2:#e7aebf;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg1:#2a1530;--bg2:#161033;--ink:#f6e6ee;--soft:#c9a9cf;--rose:#ee8aa5;--paper:#35203b;--line:#503056;--env:#6a3a58;--env2:#4f2a46}}
+:root[data-theme="dark"]{--bg1:#2a1530;--bg2:#161033;--ink:#f6e6ee;--soft:#c9a9cf;--rose:#ee8aa5;--paper:#35203b;--line:#503056;--env:#6a3a58;--env2:#4f2a46}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;color:var(--ink);font-family:Lora,Georgia,serif;line-height:1.8;font-size:1.08rem;background:linear-gradient(170deg,var(--bg1),var(--bg2)) fixed;overflow-x:hidden}
+.petal{position:fixed;top:-3rem;width:14px;height:18px;background:var(--rose);opacity:.55;border-radius:70% 0 70% 0;pointer-events:none;z-index:0;animation:drift linear forwards}
+@keyframes drift{to{transform:translate(var(--dx),112vh) rotate(var(--rot))}}
+
+/* envelope intro */
+#intro{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.4rem;padding:1.5rem;text-align:center;position:relative;z-index:1;transition:opacity .8s,transform .8s}
+#intro.gone{opacity:0;transform:translateY(-30px);pointer-events:none;position:absolute;inset:0}
+#intro h1{font-family:Caveat,cursive;font-weight:600;font-size:clamp(2.6rem,12vw,4rem);margin:0;color:var(--rose);line-height:1}
+.hint{color:var(--soft);font-style:italic;margin:0;animation:pulse 2.4s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.45}}
+.env{all:unset;cursor:pointer;position:relative;width:min(320px,80vw);aspect-ratio:3/2;animation:bob 3.4s ease-in-out infinite}
+.env:focus-visible{outline:3px solid var(--ink);outline-offset:8px}
+@keyframes bob{50%{transform:translateY(-10px)}}
+.env .back{position:absolute;inset:0;background:var(--env2);border-radius:8px;box-shadow:0 22px 40px -20px var(--rose)}
+.env .front{position:absolute;inset:0;border-radius:8px;background:linear-gradient(135deg,var(--env) 50%,transparent 50%),linear-gradient(225deg,var(--env) 50%,transparent 50%);}
+.env .flap{position:absolute;left:0;right:0;top:0;height:60%;background:var(--env);clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .7s ease;z-index:3}
+.env .seal{position:absolute;left:50%;top:48%;width:54px;height:54px;margin:-27px 0 0 -27px;border-radius:50%;background:var(--rose);color:#fff;display:grid;place-items:center;font-size:1.5rem;z-index:4;box-shadow:0 4px 10px rgba(0,0,0,.25);transition:opacity .3s}
+.env.open{animation:none}
+.env.open .flap{transform:rotateX(180deg);z-index:1}
+.env.open .seal{opacity:0}
+
+/* letter */
+main{display:none;max-width:35rem;margin:0 auto;padding:3.2rem 1.4rem 5rem;position:relative;z-index:1}
+main.show{display:block}
+h2{font-family:Caveat,cursive;font-size:2.3rem;margin:3.2rem 0 .8rem;font-weight:600;color:var(--rose);line-height:1.1}
+.bn{font-family:"Hind Siliguri",sans-serif;font-size:1.35rem;color:var(--soft);margin:.2rem 0 2rem}
+.top{font-family:Caveat,cursive;font-size:clamp(3.2rem,16vw,5rem);line-height:.95;color:var(--rose);margin:0;transform:rotate(-2deg)}
+.letter{background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:2rem 1.6rem;box-shadow:0 18px 36px -22px var(--rose);background-image:repeating-linear-gradient(transparent 0 2.2rem,color-mix(in srgb,var(--line) 55%,transparent) 2.2rem calc(2.2rem + 1px))}
+.letter p{margin:0 0 1.2rem}
+.sign{font-family:Caveat,cursive;font-size:2rem;color:var(--rose);margin:1.6rem 0 0!important}
+.love{display:grid;gap:.9rem}
+.love div{background:var(--paper);border:1px solid var(--line);border-left:4px solid var(--rose);padding:.9rem 1.1rem;border-radius:4px 14px 14px 4px}
+.love b{font-family:Caveat,cursive;font-size:1.5rem;font-weight:600;color:var(--rose);display:block;line-height:1.2}
+ul{padding-left:1.2rem;margin:0}
+li{margin-bottom:.8rem}
+li::marker{color:var(--rose)}
+.ask{margin-top:3.4rem;text-align:center}
+.ask p{font-style:italic;color:var(--soft);margin:0 0 1.2rem}
+.btns{display:flex;gap:.8rem;flex-wrap:wrap;justify-content:center}
+button.b{font:inherit;font-size:1rem;border-radius:999px;padding:.85rem 1.5rem;cursor:pointer;border:2px solid var(--rose);transition:transform .15s}
+button.b:active{transform:scale(.95)}
+button.b:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.yes{background:var(--rose);color:#fff;animation:beat 1.8s ease-in-out infinite}
+@keyframes beat{50%{transform:scale(1.05)}}
+.wait{background:transparent;color:var(--rose)}
+#reply{margin-top:2rem;min-height:6rem;font-size:1.15rem;text-align:center}
+#reply .big{font-family:Caveat,cursive;font-size:2.6rem;color:var(--rose);display:block;line-height:1.1;margin-bottom:.3rem}
+.fwrap{text-align:center}
+#flower{width:100%;max-width:400px;aspect-ratio:4/5;touch-action:pan-y;cursor:grab;border-radius:22px;background:radial-gradient(circle at 50% 40%,color-mix(in srgb,var(--rose) 14%,transparent),transparent 70%)}
+.tick{min-height:3.2rem;margin:.6rem 0 0;font-size:1.2rem;transition:opacity .5s}
+.tick small{display:block;font-family:Lora,serif;font-style:italic;color:var(--soft);font-size:.85rem}
+.cap{font-style:italic;color:var(--soft);margin:.4rem 0 1rem;font-size:.95rem}
+.langs{text-align:left;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:.7rem 1rem}
+.langs summary{cursor:pointer;color:var(--rose);font-family:Caveat,cursive;font-size:1.5rem}
+.langs p{margin:.5rem 0;display:flex;justify-content:space-between;gap:1rem;border-bottom:1px dashed var(--line);padding-bottom:.4rem}
+.langs span{color:var(--soft);font-size:.9rem;flex:none}
+.stage{background:#000;border-radius:28px;padding:.4rem .4rem 1.1rem;max-width:480px;margin:0 auto;box-shadow:0 0 0 1px rgba(255,120,160,.22),0 0 80px -10px rgba(255,70,120,.5),inset 0 0 60px rgba(255,60,110,.08)}
+#flower{max-width:none;background:none;border-radius:24px;width:100%;aspect-ratio:4/5;display:block}
+.stage .tick{color:#ffd9e6;min-height:3.4rem;margin:.2rem 0 0;font-size:1.25rem;text-shadow:0 0 14px rgba(255,90,140,.8)}
+.stage .tick small{color:#c9a0b4;text-shadow:none}
+.hintd{color:#9a7a8a;font-style:italic;font-size:.85rem;margin:.3rem 0 0}
+.langs{margin-top:1.2rem}
+.rv{opacity:0;transform:translateY(22px);transition:opacity .9s ease,transform .9s ease}
+.rv.in{opacity:1;transform:none}
+.heart{position:fixed;bottom:-2rem;font-size:1.5rem;pointer-events:none;z-index:5;animation:rise 3.4s ease-out forwards}
+@keyframes rise{to{transform:translate(var(--dx),-110vh) scale(1.6);opacity:0}}
+@media (prefers-reduced-motion:reduce){.petal,.heart{display:none}.env,.hint,.yes{animation:none}.rv{opacity:1;transform:none;transition:none}.env .flap{transition:none}}
+body{background-size:170% 170%;animation:bgdrift 26s ease-in-out infinite alternate}
+@keyframes bgdrift{to{background-position:100% 100%}}
+.top{animation:swayt 7s ease-in-out infinite alternate;text-shadow:0 0 0 transparent}
+@keyframes swayt{from{transform:rotate(-2.4deg);text-shadow:0 0 6px color-mix(in srgb,var(--rose) 10%,transparent)}to{transform:rotate(-1deg);text-shadow:0 0 22px color-mix(in srgb,var(--rose) 45%,transparent)}}
+.love div.in{animation:floaty 7s ease-in-out infinite}
+.love div:nth-child(2).in{animation-delay:-2.3s}.love div:nth-child(3).in{animation-delay:-4.6s}
+@keyframes floaty{50%{transform:translateY(-5px)}}
+.stage{animation:breathe 5s ease-in-out infinite alternate}
+@keyframes breathe{from{box-shadow:0 0 0 1px rgba(255,120,160,.2),0 0 50px -12px rgba(255,70,120,.35),inset 0 0 40px rgba(255,60,110,.05)}to{box-shadow:0 0 0 1px rgba(255,120,160,.35),0 0 95px -6px rgba(255,70,120,.65),inset 0 0 70px rgba(255,60,110,.12)}}
+.env .seal{animation:hb 1.7s ease-in-out infinite}
+@keyframes hb{0%,100%{transform:scale(1)}15%{transform:scale(1.18)}30%{transform:scale(1)}45%{transform:scale(1.12)}}
+.letter,.love div{transition:box-shadow .4s}
+.letter:hover{box-shadow:0 22px 44px -20px var(--rose)}
+.b:hover{filter:brightness(1.08)}
+@media (prefers-reduced-motion:reduce){body,.top,.love div.in,.stage,.env .seal{animation:none!important}}
+#lock{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:1.5rem;background:linear-gradient(170deg,var(--bg1),var(--bg2));transition:opacity .7s}
+#lock.out{opacity:0;pointer-events:none}
+.lk{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:2rem 1.6rem;text-align:center;max-width:22rem;width:100%;box-shadow:0 24px 50px -24px var(--rose)}
+.lk h1{font-family:Caveat,cursive;font-size:3rem;color:var(--rose);margin:.1rem 0;line-height:1}
+.lk p{margin:.3rem 0;color:var(--soft)}
+.lh{font-size:2.2rem;display:inline-block;animation:hb 1.7s ease-in-out infinite}
+#pw{font:inherit;font-size:1.4rem;letter-spacing:.4em;text-align:center;width:100%;padding:.7rem;border-radius:12px;border:2px solid var(--line);background:var(--bg1);color:var(--ink);margin:1.1rem 0 1rem}
+#pw:focus{outline:none;border-color:var(--rose)}
+#lm{color:var(--rose)!important;min-height:1.6rem;margin-top:.8rem!important;font-size:.95rem}
+.shake{animation:shk .4s}
+@keyframes shk{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.stage{box-shadow:0 0 0 1px rgba(255,120,160,.16),0 0 34px -14px rgba(255,70,120,.28)}
+@keyframes breathe{from{box-shadow:0 0 0 1px rgba(255,120,160,.14),0 0 26px -14px rgba(255,70,120,.2)}to{box-shadow:0 0 0 1px rgba(255,120,160,.24),0 0 46px -12px rgba(255,70,120,.36)}}
+.stage .tick{text-shadow:0 0 5px rgba(255,90,140,.3)}
+.blobs{position:fixed;inset:0;overflow:hidden;z-index:0;pointer-events:none}
+.blobs i{position:absolute;width:52vmax;height:52vmax;border-radius:50%;filter:blur(70px);opacity:.3;background:radial-gradient(circle,var(--rose),transparent 65%)}
+.blobs i:nth-child(1){left:-18vmax;top:-12vmax;animation:bl1 22s ease-in-out infinite alternate}
+.blobs i:nth-child(2){right:-20vmax;top:40vh;background:radial-gradient(circle,#9a5de0,transparent 65%);animation:bl2 27s ease-in-out infinite alternate}
+.blobs i:nth-child(3){left:10vw;bottom:-25vmax;background:radial-gradient(circle,#ff9a6c,transparent 65%);opacity:.22;animation:bl1 31s ease-in-out infinite alternate-reverse}
+@keyframes bl1{to{transform:translate(12vmax,10vmax) scale(1.15)}}
+@keyframes bl2{to{transform:translate(-14vmax,-8vmax) scale(.9)}}
+.prog{position:fixed;left:0;right:0;top:0;height:3px;z-index:40;pointer-events:none}
+.prog i{display:block;height:100%;background:linear-gradient(90deg,var(--rose),#9a5de0);transform-origin:left;transform:scaleX(0)}
+#app{animation:appin 1.2s ease both}@keyframes appin{from{opacity:0}}
+.env .front{z-index:3}
+.env .paper{position:absolute;left:9%;right:9%;top:10%;height:78%;background:var(--paper);border-radius:4px;background-image:repeating-linear-gradient(transparent 0 .9rem,var(--line) .9rem calc(.9rem + 1px));transition:transform 1s cubic-bezier(.3,.8,.3,1) .55s;z-index:2;box-shadow:0 2px 8px rgba(0,0,0,.12)}
+.env.open .paper{transform:translateY(-62%)}
+#intro h1{animation:tin 1.2s cubic-bezier(.2,.7,.2,1) both}
+.top{animation:tin 1.5s cubic-bezier(.2,.7,.2,1) both,swayt 7s ease-in-out 1.5s infinite alternate}
+@keyframes tin{from{opacity:0;filter:blur(10px);transform:translateY(24px) scale(.9) rotate(-6deg)}}
+.bn{animation:tin 1.4s .4s cubic-bezier(.2,.7,.2,1) both}
+.letter.rv{clip-path:inset(0 0 100% 0 round 6px);transition:opacity .9s ease,transform .9s ease,clip-path 1.6s cubic-bezier(.3,.7,.2,1) .15s,box-shadow .4s}
+.letter.rv.in{clip-path:inset(-24px -24px -24px -24px round 6px)}
+.letter .w{display:inline-block;opacity:0;filter:blur(5px);transform:translateY(8px)}
+.letter.go .w{animation:wi .85s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(.9s + var(--i)*42ms)}
+@keyframes wi{to{opacity:1;filter:none;transform:none}}
+.letter .sign{clip-path:inset(0 100% 0 0)}
+.letter.go .sign{animation:sig 1.6s ease both;animation-delay:var(--sd,6s)}
+@keyframes sig{to{clip-path:inset(0 -10% 0 0)}}
+h2.rv::after,.ask h2::after{content:"";display:block;height:3px;width:0;margin-top:.25rem;border-radius:3px;background:linear-gradient(90deg,var(--rose),transparent);transition:width 1.2s ease .4s}
+h2.rv.in::after{width:4.5rem}
+.ask h2::after{margin:.25rem auto 0}
+.ask.in h2::after{width:4.5rem}
+.love div.rv:nth-child(odd){transform:translateX(-36px)}
+.love div.rv:nth-child(even){transform:translateX(36px)}
+.love div.rv.in{transform:none}
+ul.rv li{opacity:0;transform:translateX(-18px)}
+ul.rv.in li{animation:liin .7s cubic-bezier(.2,.7,.2,1) both}
+ul.rv.in li:nth-child(1){animation-delay:.3s}ul.rv.in li:nth-child(2){animation-delay:.55s}ul.rv.in li:nth-child(3){animation-delay:.8s}ul.rv.in li:nth-child(4){animation-delay:1.05s}
+@keyframes liin{to{opacity:1;transform:none}}
+.fwrap.rv{transform:translateY(26px) scale(.93)}
+.fwrap.rv.in{transform:none}
+.tick{transition:opacity .38s,transform .38s}
+.langs summary{transition:transform .3s}.langs summary:hover{transform:translateX(4px)}
+.langs[open] #langlist{animation:ddown .6s ease both}
+@keyframes ddown{from{opacity:0;transform:translateY(-10px)}}
+button.b{transition:transform .2s,box-shadow .3s,filter .3s}
+button.b:hover{transform:translateY(-3px);box-shadow:0 10px 22px -10px var(--rose)}
+#reply .big{animation:pop .8s cubic-bezier(.2,1.4,.3,1) both}
+@keyframes pop{from{opacity:0;transform:scale(.6) translateY(10px)}}
+.fh{position:fixed;bottom:-2rem;color:var(--rose);opacity:0;pointer-events:none;z-index:2;animation:fhr linear forwards}
+@keyframes fhr{10%{opacity:.5}90%{opacity:.35}100%{transform:translate(var(--sx,0px),-112vh) rotate(25deg);opacity:0}}
+.tr{position:fixed;pointer-events:none;color:var(--rose);font-size:.9rem;z-index:60;transform:translate(-50%,-50%);animation:trl 1.1s ease-out forwards}
+@keyframes trl{to{transform:translate(calc(-50% + var(--dx,0px)),calc(-50% + var(--dy,-34px))) scale(.4);opacity:0}}
+.tb{animation-duration:.9s}
+.cf{position:fixed;width:9px;height:14px;border-radius:70% 0 70% 0;pointer-events:none;z-index:70;animation:cfa 1.8s cubic-bezier(.1,.8,.3,1) forwards}
+@keyframes cfa{to{transform:translate(var(--dx),calc(var(--dy) + 140px)) rotate(var(--rot));opacity:0}}
+.flash{position:fixed;inset:0;pointer-events:none;z-index:65;background:radial-gradient(circle at 50% 70%,color-mix(in srgb,var(--rose) 45%,transparent),transparent 65%);animation:fl 1.3s ease-out forwards}
+@keyframes fl{from{opacity:1}to{opacity:0}}
+#lock{overflow:hidden}
+.lp{position:absolute;bottom:-2rem;color:var(--rose);opacity:.4;font-style:normal;animation:fhr 9s linear infinite}
+.lk{animation:lkin .9s cubic-bezier(.2,.8,.2,1) both;position:relative;z-index:1}
+@keyframes lkin{from{opacity:0;transform:translateY(24px) scale(.96)}}
+@media (prefers-reduced-motion:reduce){.letter .w{opacity:1;filter:none;transform:none;animation:none!important}.letter .sign{clip-path:none;animation:none!important}.letter.rv{clip-path:none}.love div.rv,.fwrap.rv{transform:none}ul.rv li{opacity:1;transform:none;animation:none!important}.blobs i,.fh,.lp,#app,.lk,.top,.bn,#intro h1,.env .paper{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="blobs" aria-hidden="true"><i></i><i></i><i></i></div><div class="prog"><i></i></div>
+<section id="intro">
+  <h1>For you, <span class="nm">Tory</span></h1>
+  <button class="env" id="env" aria-label="Open the letter">
+    <span class="back"></span><span class="paper"></span><span class="front"></span><span class="flap"></span><span class="seal">❤️</span>
+  </button>
+  <p class="hint">tap the envelope</p>
+</section>
+
+<main id="main">
+  <h1 class="top">I’m sorry, <span class="nm">Tory</span>.</h1>
+  <p class="bn">আমি দুঃখিত। সত্যিই, মন থেকে।</p>
+
+
+<section class="letter rv">
+  <p>My dearest Tory, amar jaan, amar shobchee priyo ekmatro apon ar shobche kacher manush, prothomei tomake bolte chai je ami onek, onek sorry. I know ei duita word diye hoyto tomar moner kosto ta sesh hoye jabe na, hoyto amar ei aje baje chithi porar shomoy o tomar mone kalke raat er kotha ashbe, but I still want to try. I want to tell you everything jeigula amar moner moddhe jome ache, shob kichu ja hoyto shamne boshe tomake bolte gele thih moto bolte partam nah. Kalke raat e ami tomar shathe jeibhabe kotha bolsi, je tone e tomar sathe bebohar korsi. Tumi amar thike emon behaviour kokkhonoi deserve koro na, especially amar moto ekjon manusher kach theke, je manush ta tomar mukhe ektu hahshi dekhar jonno jei kono kichu korte parbe. I know I was angry, I know I was upset, but none of that changes the fact that I hurt someone I love more than my life more than the entire world i love you more than I could ever explain. Ar jaan, amar shobche boro regret hocche je amar ragg er ekta moment e tomake hoyto kosto diye felsi asoleo ami jani o nah ki hoise ba ki asoleo ki kharap behave korsilam naki nah but I wish I could go back to that moment, hold myself back, take a deep breath and choose my words carefully. I wish instead of behaving harshly with you, I had just told you what was bothering me with love and patience. You deserved that. You deserved a much softer version of me. so from now on i promise je ager thike hmmm 10gun beshi norom bhabhe r soft bhabhe amar baccha tar sathe kotha bolto promise jaan baccha amar </p>
+
+  <p>Jano jaan, tomar ekta jinish amar onk pochondo, and oita hocche je tumi kibhabe choto choto jinish o feel koro. Tomar feelings, tomar obhiman, tomar ragg, tomar excitement, tomar silly silly little reactions, shob kichui amar kache special. Ami jani tumi amar kotha gulo onek deeply nao, amar voice er tone theke shuru kore amar ekta chotto reply porjonto tomar chokhe pore. And honestly, amar uchit chilo aro beshi appreciate kora, aro beshi care kora. Karon tomar ei norom mon ta kono durbota ba birokto houyar kichu na, it's one of the things that makes you so incredibly special to me. Ami kokhonoi chai na tumi tomar feelings amar thike lukao, kokhonoi  chai na tumi kono kotha bolar age dosh bar bhabo je ami ki react korbo. I want you to feel free with me. I want you to tell me when you're upset, when you're angry, when something bothers you, even when that something is me. Especially jokhon sheta ami. Karon ami jodi tomar moner kotha shuntei na pari, tahole hobe? Ami tomar partner hoite chai, tomar sasthe compete korte na. Ami chai amra dujon ekshathe problems er against e thaki, ekjon arekjoner against e na. Tomar sathe jhogra kore jite jawar cheye tomar sathe shanti te thaka amar kache onek beshi important. I would rather understand you than win an argument with you.</p>
+
+  <p> majhe-moddhe ami bhabi, amar life e tumi eshe koto kichu change kore diso. Ekta normal din, ekta normal moment, shob kichu kibhabe tomar jonno special hoye jay. Tomar ekta message, tomar voice, tomar hashi, tomar random kotha, tomar kono unnecessary excitement niye amar kache eshe pora, shob kichu amar din er moddhe alada ekta happiness niye ashe. Hoyto shob shomoy tomake bole uthte pari na, but I genuinely look forward to talking to you. Tomar sathe kotha bolar jonno, tomar sathe shomoy katanor jonno, tomar choto choto golpo shunar jonno amar moddhe ekta alada excitement kaj kore. Tumi amar din er emon ekta part hoye gecho je tomar sathe kotha na bolle kichu ekta missing missing mone hoy. Ar ei manush ta ke ami kibhabe emon kotha bolte pari ja tar mon kharap kore dibe? That's something I really need to work on. I don't want you to remember me as someone who can make you cry when he's angry. I want you to remember me as someone who will always try to make things right, someone who will listen, someone who will hold your hand through difficult moments, and someone whose love doesn't become harsh just because the day isn't going well. and i promise to become that man age kokkhonoi to hoynai klk ki hoise ami bolteo partesi nah onek kosto niye ghumaisi eituk bolte pari onek gula bhoy niyeo </p>
+
+  <p> Tory, I hope you know that you don't have to be perfect for me(judio tumi perfect e huhhhhhhhhh bonus eita amar) . You don't have to be happy all the time, you don't have to agree with everything I say, you don't have to pretend that nothing bothers you just to keep things peaceful between us. You can be upset, you can be stubborn(raaggggiiii raaagggiiiii jidddddd shob shoi amar infact bhallage eiugla btw beshi beshi korba please you look extreamly attractive my love amar kisu misu hoy), you can be emotional, you can have your bad days, you can have moments when you don't even know how to explain what's wrong. You don't have to put on a happy face for me. I want all of you, not just the easy and happy parts. Ami tomar sudhu shei version ta chai na je shob shomoy hashbe, amar sathe agree korbe, ar kono complain korbe na. I want the real you. The sleepy you, the clingy you, the dramatic you, the stubborn you, the overthinking you, the excited you, the little girl who gets happy over the smallest things. Eije Eder Shobai ke niyei tumi amar Tory. And I want you to know that you never have to earn my affection by being a certain way. Tomar feelings amar kache important, even jokhon ami shei feelings gulo immediately bujhte pari na. I want to become someone who understands you better, not someone you have to keep explaining yourself to.(emoji add korle phone e hang/lag kore tai korlam nah ektu bujhe nio ar english e boltesi eitao sorry bangla likhte hath kape ar kisu kisu jinish banglay bujhaiteo kosto hoitese kisu na bujhle amake boilo ami call e bujhay dewar chesta korbo ekbar na eksho bar korbo) </p> 
+
+  <p>Ami jani ekta apology diye shobkichu instantly thik hoye jay na. Kichu kotha mone theke jay, kichu moment mon kharap kore dey, ar majhe moddhe ekta chotto jinish o onek beshi kosto dite pare. Tai ami chai na tumi amar ei adha boi pore nijeke force koro shob bhule jawar jonno. Tomar jodi time lage, take your time. Tomar jodi obhiman thake, oitao thakuk. I don't want to rush your feelings just because I'm feeling guilty. Ami shudhu chai tumi jano je ami tomar feelings gulake ami seriously nicchi. Ami nijeke defend korte chai na, amar behaviour justify korte chai na, ba shob dosh situation er upor dite chai na. I was wrong, and I need to accept that. Amar kotha bolar dhoron ta aro bhalo hoite parto, amar dhorjo aro beshi hoite parto, ar tomar sathe amar aro norom e houya uchit chilo. I can't promise that we'll never disagree again, because we're two different people with different thoughts and feelings. But I can promise je I'll keep working on how I handle those disagreements. I'll try to pause before speaking, listen instead of immediately reacting, and remember that the person standing on the other side of an argument is still the person I love. I want my actions to make you feel that promise, not just my words.</p>
+
+  <p>My love, sometimes I wish the distance between us did not exist. I wish jokhon tomar mon kharap thake tokhon ami simply tomar shamne giye boshte partam. Tomar haat ta dhore rakhte partam, tomar mathay haat buliye dite partam, tomar kopale chumu diye bolte partam je everything is going to be okay. I wish jokhon amader moddhe kono misunderstanding hoy, tokhon ekta hug diye shob tension ektu komay dite partam. I wish tomar sathe protita ordinary moment physically share korte partam. Eksathe boshe thaka, random kotha bola, eksathe hasha, tomar dike takay thaka, tomar chotto chotto expressions dekha. I want those things with you. Not just the big romantic moments that people post about, but the boring everyday moments too. I want to know how your day went, what made you smile, what annoyed you, what you ate, what you were thinking about before falling asleep. I want to be part of those little details. And I never want the distance or a bad day or a silly argument to make you question how much I want all of that with you. If I could be beside you right now, I would honestly just hug you for a really long time. No arguments, no explanations, no unnecessary words. Just me holding my favourite person close and reminding her how much she means to me.</p>
+
+  <p>Do you know what I want our future to look like? I want us to grow together. I want us to look back at these little misunderstandings someday and realise how much we've learned about each other. I want us to become better at communicating, better at understanding each other's silences, better at recognising when the other person needs affection instead of an argument. I want to celebrate your achievements, support you through your failures, listen to your dreams even when they're ridiculously ambitious, and encourage you to become everything you've ever wanted to be. I want to be there for the little milestones and the big ones. I want to see you happy, confident, loved, and proud of yourself. I want to be the person you can share good news with immediately, and also the person you can come to when everything feels overwhelming(bhari ba uhm bojhar moto). I don't want a relationship where we pretend that everything is always perfect. I want something real. Something where we can make mistakes, apologise, learn, forgive, and keep choosing each other with kindness. And jaan, I want you to be deserving of that kind of love. I don't want you to have to repeatedly ask me for basic gentleness. I want to learn to give it naturally. You deserve consistency, patience, respect, reassurance, and affection. You deserve to feel loved not only when everything is going well, but also when things are difficult. Especially then.</p>
+
+  <p>Ar ekta kotha bolbo, jaan? Please kokhono amar ekta kharap moment ke tomar nijer mullo er sathe connect koro na tmr mullo hoy nah jaan tumi amar omulloban shompod shona. Tumi kom special na, tumi kom lovable na, tumi amar kache kom important hoye jao nai. Amar behaviour amar responsibility jano eije responsibility diye mone porlo ekta kotha ami nije chele hishabe jano onek confused mane tmk niye nah tmk baade shob diye ami onek irresponsible amar dara kono kaj e thik moto hoyna shob e gaa chara diye rakhi hoile hobene amon bhab arki hai jok tomar nijeke niye doubt korar kono karon nai. Tumi amar kache je manush ta, sheta ekta argument diye change hoye jay na. I still adore your little habits. I still love hearing your voice. I still get happy seeing your messages. I still want to tell you about my day. I still want to hear about yours. I still want to annoy you with stupid jokes, tease you, make you laugh when you're trying to be serious, and give you all the affection In the world. I still want to call you my favourite person a thousand times even though you already know it. I still want to make you feel like the most loved girl in the world. And I know saying all of this doesn't erase what happened, but I hope it reminds you that my love for you isn't something that disappears when we're having a difficult moment. sudhu klk raat nah aro jotto gula kharap shomay ashche amader shob gula ke udessho korei eigula shob boltesi jaan pakhi.</p>
+
+  <p>Honestly, amar tomar kache onek kichu bolar ache. Koto bar je tomake miss kori, koto bar je tomar kotha mone pore, koto bar je kono random jinish dekhe mone hoy eta tomake dekhaite hobe, shetar kono hishab nai. majhe moddhe ami nijer moddhei tomar sathe imaginary conversations kori, bhabi tomake eita bolbo, oita bolbo, eita dekhabo, oita niye bichar dibo. Tomar sathe amar ei chotto connection gulo amar kache onek onek onek e beshi valuable. I don't take them for granted. Tomar sathe amar relationship ta amar kache sudhu kichu cute messages, calls, ba romantic words er moddhe shimabaddho na. It's about having someone whose happiness matters to me, whose feelings I want to understand, whose dreams I want to support, and whose presence I want in my future. It's about choosing to care even when things aren't easy. It's about learning how to love someone in the way they actually need to be loved. And I still have so much to learn, jaan. I know that. But I want to learn it with you, for us, and through the little things we experience together.</p>
+
+  <p>I'm sorry for making you feel sad when I should have been making you feel adored. Sorry for letting my frustration speak louder than my affection. Sorry for not being careful with someone whose heart I should be treating with so much care. Sorry for the words, the tone and everything that made you feel bad. I wish I could collect every little bit of the sadness I caused and replace it with a hundred more happy memories. I wish I could give you a hug for every second you spent feeling hurt because of me. I wish I could make you smile right now and see that little smile that I love so much. But since I can't do all of that through this letter, I want to start by being honest with you. I was wrong. You deserved better from me. And I genuinely want to do better. Not just today because we had an argument, not just tomorrow because I feel guilty, but consistently, because that's what loving you should look like.</p>
+
+  <p>And finally, amar shobche priyo meye, I hope you never forget how deeply loved you are. Even on the days when we're being silly and annoying, even on the days when we're having disagreements, even on the days when we don't understand each other perfectly, you are still my girl. Amar Tory. Amar jaan. Amar shobche priyo manush shobche apon r shobche kacher  jaan baccha. I want a thousandddd nah koti koti koti more good mornings with you, a thousand hehe nah koti koti koti more good nights, countless random conversations, endless silly jokes, little arguments that we learn to handle better, and so many memories that we'll keep talking about years later. I want to keep discovering new things about you, keep falling in love with the little details, and keep finding new reasons to be grateful that I have you in my life. I don't need every day to be perfect. I just want us to keep treating each other with love, respect, and patience. I want to be someone whose presence brings you peace, someone whose words make you smile, someone who makes you feel appreciated without having to ask. I want to love you in ways that you can actually feel, not just in ways that I know inside my head. And if there's one thing I hope you take away from this ridiculously long letter, it's that I'm not taking your heart lightly. Your happiness matters to me more than it matters to you . Your sadness matters to me. Your feelings matter to me. YOU matter to me. More than I probably manage to show sometimes. I'm sorry, my baby. I'm sorry for last night, and I'm sorry for making my favourite person feel anything less than cherished. I love you, Tory. I love you when you're happy, I love you when you're upset, I love you when you're being the cutest little menace, and I love you through all the ordinary and extraordinary moments in between. I want to keep choosing you, keep learning you, keep understanding you, and keep becoming a better partner for you. Ektu beshi ador, ektu beshi patience, ektu beshi understanding, ar onek onek bhalobasha niye tomar pashe thakte chai. You deserve the softest love, jaan, and I want to keep learning how to give you exactly that. If I could end this letter with anything, it would simply be that I wish I could hold you close right now, look into your eyes, kiss your forehead, and tell you one more time how incredibly precious you are to me. Thank you for being my favourite person, for being you, and for being a part of my life. I love you endlessly, amar shona bou. Always remember that.</p>
+<p> </p>
+<p>Kanna Korsi Ektu eigula likhar shomay</p>
+  <p class="bn" style="margin:0">ভালোবাসি তোমাকে, আমার সবটুকু দিয়ে। তুমি আমার আজ, আমার আগামী, আর আমার প্রতিটা সুন্দর স্বপ্নের একটা অংশ।</p>
+
+  <p class="sign">FOREVER AND ALWAYS YOURS,<br>Yash ♡</p>
+</section>
+
+
+  <h2 class="rv">Why you matter so much</h2>
+  <div class="love">
+    <div class="rv"><b>You feel things deeply</b>It’s not a weakness. It’s what makes you so caring, and i promise ami shob shomay kheyal rakhbo jaan r hoite dibo nah amn. choto choto jinish o tmk affect kore ami jani shona ami oibhabhei tmr kheyal rakhbo promise.</div>
+    <div class="rv"><b>You make my days better</b>Even on bad days, you’re the person I want to talk to first. akhn amar karorei judi tmr din kharap hoye jay taile toh bepar ta bhalo hobe nah tai ami chai nah j amar kono bebohar ba kono kichur karone tumi mon kharap koro ba kosto pau soooo ami chai j tumi amake sshob bolo konta kmne ki kora lagbe ki bhalo lagbe nah korle ki lagbe ami aro onek gula beshi careful thakbo koliza for you</div>
+    <div class="rv"><b>You’re worth being gentle with</b>You always deserve patience from me, even when I’m tired or upset. sudhui tomar jonnoi toh amar dhorjo huh kotto ragg korba kotto ? koiro jotto iccha jaan ami dhorjo dhorbo ami dhorjo niye tmk manaboi babui</div>
+  </div>
+
+  <h2 class="rv">A flower made of “I love you” in 100 languages(reel tar moto shundor hoynai kintu time o kom ar pari e toh nah kisu best try korsi jaaan)</h2>
+  <div class="rv fwrap">
+    <div class="stage">
+      <canvas id="flower" aria-label="A glowing tulip made of the words I love you, Tory, in 100 languages"></canvas>
+      <p id="ticker" class="tick"></p>
+      <p class="hintd">Drag to spin it any direction</p>
+    </div>
+    <details class="langs"><summary>See all 100 languages</summary><div id="langlist"></div></details>
+  </div>
+
+  <div class="ask rv">
+    <h2 style="margin-top:0">So, can we be okay?</h2>
+    <p>Whenever you’re ready. No pressure at all.</p>
+    <div class="btns">
+      <button class="b yes" id="yes">I forgive you</button>
+      <button class="b wait" id="wait">I need more time</button>
+    </div>
+    <div id="reply" aria-live="polite"></div>
+  </div>
+</main>
+
+
+<script>
+(function(){
+  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function petal(){
+    if(reduce||document.hidden)return;
+    var p=document.createElement('div');p.className='petal';
+    p.style.left=Math.random()*100+'vw';
+    p.style.setProperty('--dx',(Math.random()*120-60)+'px');
+    p.style.setProperty('--rot',(Math.random()*540+180)+'deg');
+    var d=7+Math.random()*6;p.style.animationDuration=d+'s';
+    p.style.transform='scale('+(.6+Math.random()*.9)+')';
+    document.body.appendChild(p);setTimeout(function(){p.remove()},d*1000);
+  }
+  setInterval(petal,650);
+  var env=document.getElementById('env'),done=false;
+  env.onclick=function(){
+    if(done)return;done=true;env.classList.add('open');
+    setTimeout(function(){
+      document.getElementById('intro').classList.add('gone');
+      var m=document.getElementById('main');m.classList.add('show');window.scrollTo(0,0);
+      var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.15});
+      document.querySelectorAll('.rv').forEach(function(el,i){el.style.transitionDelay=(i%3)*.12+'s';io.observe(el)});
+    },reduce?0:2100);
+  };
+
+  /* flower */
+  (function(){
+    var NAME='Tory';
+    var L=[['English','I love you'],['Bangla','আমি তোমাকে ভালোবাসি'],['Hindi','मैं तुमसे प्यार करता हूँ'],['Urdu','مجھے تم سے محبت ہے'],['Nepali','म तिमीलाई माया गर्छु'],['Punjabi','ਮੈਂ ਤੈਨੂੰ ਪਿਆਰ ਕਰਦਾ ਹਾਂ'],['Gujarati','હું તને પ્રેમ કરું છું'],['Marathi','मी तुझ्यावर प्रेम करतो'],['Tamil','நான் உன்னை காதலிக்கிறேன்'],['Telugu','నేను నిన్ను ప్రేమిస్తున్నాను'],['Kannada','ನಾನು ನಿನ್ನನ್ನು ಪ್ರೀತಿಸುತ್ತೇನೆ'],['Malayalam','ഞാൻ നിന്നെ സ്നേഹിക്കുന്നു'],['Sinhala','මම ඔබට ආදරෙයි'],['Arabic','أحبك'],['Persian','دوستت دارم'],['Kurdish','Ez te hez dikim'],['Hebrew','אני אוהב אותך'],['Yiddish','איך האב דיך ליב'],['Turkish','Seni seviyorum'],['Azerbaijani','Mən səni sevirəm'],['Turkmen','Men seni söýýärin'],['Uzbek','Seni sevaman'],['Kazakh','Мен сені сүйемін'],['Kyrgyz','Мен сени сүйөм'],['Tajik','Ман туро дӯст медорам'],['Tatar','Мин сине яратам'],['Mongolian','Би чамд хайртай'],['Georgian','მე შენ მიყვარხარ'],['Armenian','Ես քեզ սիրում եմ'],['Spanish','Te quiero'],['Catalan','T’estimo'],['Galician','Quérote'],['Basque','Maite zaitut'],['French','Je t’aime'],['Italian','Ti amo'],['Portuguese','Eu te amo'],['Romanian','Te iubesc'],['Latin','Te amo'],['Esperanto','Mi amas vin'],['German','Ich liebe dich'],['Luxembourgish','Ech hunn dech gär'],['Dutch','Ik hou van je'],['Afrikaans','Ek is lief vir jou'],['Swedish','Jag älskar dig'],['Norwegian','Jeg elsker deg'],['Danish','Jeg elsker dig'],['Icelandic','Ég elska þig'],['Finnish','Rakastan sinua'],['Estonian','Ma armastan sind'],['Latvian','Es tevi mīlu'],['Lithuanian','Aš tave myliu'],['Polish','Kocham cię'],['Czech','Miluji tě'],['Slovak','Ľúbim ťa'],['Slovenian','Ljubim te'],['Croatian','Volim te'],['Serbian','Волим те'],['Macedonian','Те сакам'],['Bulgarian','Обичам те'],['Russian','Я тебя люблю'],['Ukrainian','Я тебе кохаю'],['Belarusian','Я цябе кахаю'],['Albanian','Të dua'],['Greek','Σ’ αγαπώ'],['Maltese','Inħobbok'],['Hungarian','Szeretlek'],['Irish','Tá grá agam duit'],['Scottish Gaelic','Tha gaol agam ort'],['Welsh','Rwy’n dy garu di'],['Japanese','愛してる'],['Korean','사랑해'],['Chinese','我爱你'],['Thai','ฉันรักเธอ'],['Lao','ຂ້ອຍຮັກເຈົ້າ'],['Khmer','ខ្ញុំស្រលាញ់អ្នក'],['Burmese','ချစ်တယ်'],['Vietnamese','Anh yêu em'],['Indonesian','Aku cinta kamu'],['Malay','Saya cintakan awak'],['Filipino','Mahal kita'],['Cebuano','Gihigugma tika'],['Swahili','Nakupenda'],['Zulu','Ngiyakuthanda'],['Xhosa','Ndiyakuthanda'],['Shona','Ndinokuda'],['Yoruba','Mo nifẹ rẹ'],['Igbo','A hụrụ m gị n’anya'],['Hausa','Ina sonki'],['Amharic','እወድሻለሁ'],['Somali','Waan ku jeclahay'],['Malagasy','Tiako ianao'],['Hawaiian','Aloha au iā ʻoe'],['Maori','Kei te aroha au ki a koe'],['Samoan','Ou te alofa ia te oe'],['Tongan','ʻOku ou ʻofa ʻiate koe'],['Fijian','Au domoni iko'],['Tahitian','Ua here vau ia oe'],['Haitian Creole','Mwen renmen w'],['Quechua','Munayqayki'],['Guarani','Rohayhu']];
+    var T=L.map(function(a){return a[1]+', '+NAME});
+    var list=document.getElementById('langlist');
+    L.forEach(function(a,i){var p=document.createElement('p'),s=document.createElement('span');s.textContent=a[0];p.appendChild(s);p.appendChild(document.createTextNode(T[i]));list.appendChild(p)});
+    var cv=document.getElementById('flower'),cx=cv.getContext('2d'),reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function clamp(v,a,b){return Math.max(a==null?0:a,Math.min(b==null?1:b,v))}
+    var RAMPS=[
+      [[0,175,20,72],[.3,205,30,95],[.6,255,95,150],[.85,255,160,195],[1,255,232,240]],
+      [[0,195,52,30],[.3,215,60,40],[.6,255,120,65],[.85,255,175,115],[1,255,206,170]],
+      [[0,105,32,155],[.3,125,38,175],[.6,190,85,225],[.85,225,150,245],[1,232,188,255]],
+      [[0,205,125,22],[.3,225,150,25],[.6,255,200,60],[.85,255,225,120],[1,255,236,150]],
+      [[0,215,98,88],[.3,240,120,100],[.6,255,170,140],[.85,255,205,175],[1,255,214,188]],
+      [[0,145,85,175],[.3,170,100,200],[.6,210,150,230],[.85,235,190,245],[1,232,204,250]]],POOLS={};
+    function ramp(ri,q){var t=q/7,S=RAMPS[ri];for(var i=1;i<S.length;i++){if(t<=S[i][0]){var a=S[i-1],b=S[i],f=(t-a[0])/(b[0]-a[0]);return 'rgb('+Math.round(a[1]+(b[1]-a[1])*f)+','+Math.round(a[2]+(b[2]-a[2])*f)+','+Math.round(a[3]+(b[3]-a[3])*f)+')'}}return 'rgb(255,255,255)'}
+    var GR=['#2f8f63','#3ea874','#5cc78e','#92e8b9'],GOLD='#ffd27a',PAD=3,FH=28,SHD=[1,.88,.76,.62],cache={},FN='600 20px "Hind Siliguri",system-ui,sans-serif',MAXW=118;
+    function rgbOf(c){if(c[0]=='#')return [parseInt(c.substr(1,2),16),parseInt(c.substr(3,2),16),parseInt(c.substr(5,2),16)];var m=c.match(/\d+/g);return [+m[0],+m[1],+m[2]]}
+    function spr(i,col,sh){var k=i+'|'+col+'|'+sh,c=cache[k];if(c)return c;var cn=document.createElement('canvas'),x=cn.getContext('2d');x.font=FN;var w0=x.measureText(T[i]).width,tw=Math.min(w0,MAXW),w=Math.ceil(tw)+PAD*2+8;cn.width=w;cn.height=FH;
+      var f=SHD[sh],v=rgbOf(col),bg='rgb('+v.map(function(q){return Math.round(q*.78*f)}).join(',')+')',fg='rgb('+v.map(function(q){return Math.round((q+(255-q)*.5)*f)}).join(',')+')',r=FH/2;
+      x.fillStyle=bg;x.beginPath();x.moveTo(r,0);x.lineTo(w-r,0);x.arc(w-r,r,r,-1.5708,1.5708);x.lineTo(r,FH);x.arc(r,r,r,1.5708,4.7124);x.fill();
+      x.font=FN;x.fillStyle=fg;x.textBaseline='middle';x.save();x.translate(PAD+4,FH/2+1);if(w0>MAXW)x.scale(MAXW/w0,1);x.fillText(T[i],0,0);x.restore();return cache[k]={c:cn,w:w,h:FH}}
+    var P=[],R=Math.random,n,u,a;
+    function rt(){return Math.floor(R()*T.length)}
+    for(n=0;n<150;n++){u=R();var yy=-2.05+u*2.2,ag=R()*6.283,rr=.05*R();P.push({x:.1*Math.sin((yy+2)*1.6)+rr*Math.cos(ag),y:yy,z:rr*Math.sin(ag),o:u*.3,i:rt(),col:GR[1+Math.floor(R()*2)],sz:.8+R()*.3})}
+    [.5,Math.PI+.7].forEach(function(ps){var cs=Math.cos(ps),sn=Math.sin(ps);for(n=0;n<160;n++){u=R();var out=.08+1*Math.pow(u,1.5),ly=-1.95+1.65*Math.sin(u*1.45),wd=(R()-.5)*.36*Math.sin(Math.PI*Math.pow(u,.7));P.push({x:out*cs-wd*sn+.08,y:ly,z:out*sn+wd*cs,o:.22+u*.15,i:rt(),col:GR[Math.floor(u*3.99)],sz:.8+R()*.3})}});
+    function bloom(inner){a=R()*Math.PI*2;u=Math.pow(R(),.85)*(inner?.9:.96);var cr=Math.abs(Math.cos(1.5*a+(inner?Math.PI/2:0))),as=1+.04*Math.sin(2*a+1.3);
+      var prof=(.14+.86*Math.pow(Math.sin(Math.PI*Math.pow(u,.62)),.75))*(1-.6*Math.pow(clamp((u-.5)/.5),1.3));
+      var sm=clamp((u-.12)/.55),rb=(inner?.8:1)*.66*prof*(1-.5*(1-cr)*sm)*as*(1-.9*Math.max(0,u-.8)*(1-cr));rb=Math.max(rb,.015);
+      var ny=(u-.32)*1.4,nl=Math.sqrt(1+ny*ny),pro=.14+.86*Math.pow(Math.sin(Math.PI*Math.pow(u,.62)),.75),rbo=((inner?.8:1)*.66*pro*(1-.5*(1-cr)*sm)*as+(inner?.75:1.85)*Math.pow(Math.max(0,u-.38),1.15)*(.35+.65*cr))*(1-(inner?.5:.8)*(1-cr)*clamp((u-.5)/.45));
+      var pid=inner?Math.floor(a/(2*Math.PI/3)):Math.floor(((a+Math.PI/3)%(2*Math.PI))/(2*Math.PI/3)),ri=(inner?3:0)+Math.min(2,pid),qv=Math.round(clamp(.15+u*.7+cr*.14+(inner?.06:0)+(R()-.5)*.1)*7),pk=ri*8+qv,pool=POOLS[pk];if(!pool){pool=POOLS[pk]=[];for(var z=0;z<6;z++)pool.push(rt())}
+      P.push({b:1,cs:Math.cos(a),sn:Math.sin(a),rb:rb,fl:Math.pow(u,3)*(.3+.7*cr)*(inner?.5:1),inn:inner?1:0,rbo:rbo,yo:.15+u*1.25,u:u,uc:(inner?.5:.55)+.4*cr,nt:(1-cr)*clamp((u-.35)/.5)*(inner?.5:.95),fo:(inner?.28:.62)*Math.pow(u,2.3)*(.35+.65*cr),dy:.28*Math.pow(u,2)*(inner?.6:1),y:.15+u*2.05,o:.35+u*.6,i:pool[Math.floor(R()*6)],col:ramp(ri,qv),sz:(.8+R()*.35),nx:Math.cos(a)/nl,ny:ny/nl,nz:Math.sin(a)/nl,cr:cr})}
+    for(n=0;n<900;n++)bloom(0);for(n=0;n<420;n++)bloom(1);
+    for(n=0;n<50;n++){a=R()*Math.PI*2;var q=R()*.12;P.push({x:q*Math.cos(a),y:.6+R()*.8,z:q*Math.sin(a),o:.6+R()*.2,i:rt(),col:GOLD,sz:.6+R()*.3})}
+    var DU=[];for(n=0;n<80;n++)DU.push({x:(R()-.5)*3.4,y:R()*4.4,z:(R()-.5)*3.4,ph:R()*6.28,sp:.00012+R()*.0002});
+    var LX=-.3,LY=.5,LZ=-.8,ll=Math.sqrt(LX*LX+LY*LY+LZ*LZ);LX/=ll;LY/=ll;LZ/=ll;
+    function size(){var d=Math.min(devicePixelRatio||1,2);cv.width=cv.clientWidth*d;cv.height=cv.clientHeight*d}
+    new ResizeObserver(size).observe(cv);size();
+    var REST=-.2,yaw=0,pit=REST,vy=0,vp=0,idle=9,g=reduce?1:0,opn=reduce?(window.__open==null?1:window.__open):0,od=0,drag=false,lx0=0,ly0=0,lt=0,last=0,vis=false,raf=0,tm=0,OB=[];
+    cv.style.cursor='grab';cv.style.touchAction='none';
+    cv.addEventListener('pointerdown',function(e){drag=true;lx0=e.clientX;ly0=e.clientY;lt=performance.now();vy=vp=0;cv.setPointerCapture(e.pointerId);cv.style.cursor='grabbing'});
+    cv.addEventListener('pointermove',function(e){if(!drag)return;var now=performance.now(),dt=Math.max((now-lt)/1000,.008),dx=e.clientX-lx0,dy=e.clientY-ly0;
+      yaw+=dx*.011;pit=clamp(pit-dy*.009,-1.5,1.5);vy=.6*vy+.4*(dx*.011/dt);vp=.6*vp+.4*(-dy*.009/dt);lx0=e.clientX;ly0=e.clientY;lt=now;idle=0});
+    ['pointerup','pointercancel'].forEach(function(ev){cv.addEventListener(ev,function(){drag=false;idle=0;cv.style.cursor='grab';if(performance.now()-lt>90){vy=vp=0}})});
+    function frame(ts){
+      raf=requestAnimationFrame(frame);
+      var dt=Math.min((ts-last)/1000||0,.05);last=ts;tm+=dt*1000;
+      if(!drag){var dec=Math.exp(-2.6*dt);yaw+=vy*dt;pit=clamp(pit+vp*dt,-1.5,1.5);vy*=dec;vp*=dec;idle+=dt;
+        if(idle>2.2&&!reduce){yaw+=.38*dt;pit+=(REST-pit)*Math.min(1,dt*.9)}}
+      if(g<1)g=Math.min(1,g+dt/5.5);else if(opn<1){od+=dt;if(od>.8)opn=Math.min(1,opn+dt/3.6)}
+      var cw=cv.width,ch=cv.height,dpr=cw/cv.clientWidth;cx.clearRect(0,0,cw,ch);
+      var ca=Math.cos(yaw),sa=Math.sin(yaw),cp=Math.cos(pit),sp=Math.sin(pit),Dc=4.5,unit=ch/5.3,k=(cw/360)*.25,cy0=ch/2+.05*unit;
+      var eo=opn*opn*(3-2*opn)+(opn>=1&&!reduce?.03*Math.sin(tm/1300):0),sw=reduce?0:.03*Math.sin(tm/1500);REST=-.2-.45*eo;
+      cx.globalCompositeOperation='lighter';
+      var pulse=.85+.15*Math.sin(tm/1100),hy=cy0-1.0*unit,gr=cx.createRadialGradient(cw/2,hy,0,cw/2,hy,unit*1.6),gg=clamp(g*2);
+      gr.addColorStop(0,'rgba(255,60,120,'+(.08*pulse*gg)+')');gr.addColorStop(1,'rgba(0,0,0,0)');
+      cx.fillStyle=gr;cx.fillRect(0,0,cw,ch);
+      cx.fillStyle='#ffc2d6';
+      for(var d=0;d<DU.length;d++){var q=DU[d],y0=-2.2+((q.y+tm*q.sp*60)%4.4),X0=q.x*ca+q.z*sa,Z1=-q.x*sa+q.z*ca,Y0=y0*cp-Z1*sp,Z0=y0*sp+Z1*cp,s0=Dc/(Dc+Z0);
+        cx.globalAlpha=(.12+.2*Math.sin(tm/500+q.ph))*clamp(g*1.5);cx.beginPath();cx.arc(cw/2+X0*unit*s0,cy0-Y0*unit*s0,1.2*dpr*s0,0,6.283);cx.fill()}
+      cx.globalCompositeOperation='source-over';
+      var cnt=0;
+      for(var j=0;j<P.length;j++){
+        var p=P[j],al=clamp((g-p.o)*6)*(p.col===GOLD?clamp(eo*2):1)*(p.b&&p.u>p.uc?1-clamp(eo*1.6):1);if(al<=0)continue;
+        var x,y,z,thv=0;
+        if(p.b){var r=p.rb+(p.rbo-p.rb)*eo;x=r*p.cs;z=r*p.sn;y=p.y+(p.yo-p.y)*eo}else{x=p.x;y=p.y;z=p.z}
+        var h4=(y+2.1)/4;x+=sw*h4*h4*4;
+        var X=x*ca+z*sa,Zb=-x*sa+z*ca,Y=y*cp-Zb*sp,Z=y*sp+Zb*cp,s=Dc/(Dc+Z),sh;
+        if(p.b){var nyo=p.ny+eo*.9*p.fl,NX=p.nx*ca+p.nz*sa,NZb=-p.nx*sa+p.nz*ca,NY=nyo*cp-NZb*sp,NZ=nyo*sp+NZb*cp;
+          var df=NX*LX+NY*LY+NZ*LZ;sh=NZ>.1?3:(df>.7?0:df>.4?1:df>.1?2:3);if(p.cr<.1&&sh<3)sh++}
+        else sh=Z>.7?1:0;
+        var o=OB[cnt]||(OB[cnt]={});cnt++;
+        var sp2=spr(p.i,p.col,sh);o.s=sp2;o.z=Z;o.A=al;o.w=sp2.w*k*s*p.sz;o.h=sp2.h*k*s*p.sz;o.x=cw/2+X*unit*s-o.w/2;o.y=cy0-Y*unit*s-o.h/2;
+      }
+      var arr=OB.slice(0,cnt);arr.sort(function(a,b){return b.z-a.z});
+      for(var m=0;m<arr.length;m++){var o2=arr[m];cx.globalAlpha=o2.A;cx.drawImage(o2.s.c,o2.x,o2.y,o2.w,o2.h)}
+      cx.globalAlpha=1
+    }
+    var tk=document.getElementById('ticker'),ti=0;
+    function tick(){tk.style.opacity=0;tk.style.transform='translateY(-12px)';setTimeout(function(){tk.textContent='';var b=document.createTextNode(T[ti]),s=document.createElement('small');s.textContent=L[ti][0];tk.appendChild(b);tk.appendChild(s);tk.style.transition='none';tk.style.transform='translateY(12px)';void tk.offsetWidth;tk.style.transition='';tk.style.opacity=1;tk.style.transform='none';ti=(ti+1)%T.length},380)}
+    tick();setInterval(tick,1700);
+    if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){cache={}});
+    new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting&&!vis){vis=true;last=performance.now();raf=requestAnimationFrame(frame)}else if(!e.isIntersecting&&vis){vis=false;cancelAnimationFrame(raf)}})},{threshold:.1}).observe(cv);
+  })();
+  var r=document.getElementById('reply');
+  document.getElementById('yes').onclick=function(){
+    r.innerHTML='<span class="big">Thank you, my love.</span>I’ll make it up to you. eije akhn thike shuru.';
+    for(var i=0;i<30;i++){(function(i){setTimeout(function(){
+      var h=document.createElement('div');h.className='heart';h.textContent=['❤️','💖','🌸'][i%3];
+      h.style.left=Math.random()*95+'vw';h.style.setProperty('--dx',(Math.random()*160-80)+'px');
+      document.body.appendChild(h);setTimeout(function(){h.remove()},3500);
+    },i*110)})(i)}
+  };
+  document.getElementById('wait').onclick=function(){
+    r.innerHTML='<span class="big">Sorry Jaantush 👉🏻👈🏻.</span>Take all the time you need. I’m here, and I’m not going anywhere.but please jaan kosto paio nah tumi kosto paile amar ektu o ar bhallag enah shotti. kintu eije eita tip diso j kosto pailam ';
+  };
+})();
+
+(function(){
+  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches,idx=0;
+  document.querySelectorAll('.letter p').forEach(function(p){
+    if(p.classList.contains('sign'))return;
+    var ws=p.textContent.trim().split(/\s+/);p.textContent='';
+    ws.forEach(function(w){var s=document.createElement('span');s.className='w';s.textContent=w;s.style.setProperty('--i',idx++);p.appendChild(s);p.appendChild(document.createTextNode(' '))});
+  });
+  var Lt=document.querySelector('.letter');
+  if(Lt){Lt.style.setProperty('--sd',(.9+idx*.042+.5)+'s');
+    var sn=document.querySelector('#main > .bn')||document.querySelector('.top'),io2=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){io2.disconnect();setTimeout(function(){Lt.classList.add('in','go')},700)}})},{threshold:.5});io2.observe(sn)}
+  var bar=document.querySelector('.prog i');
+  function pr(){var h=document.documentElement.scrollHeight-innerHeight;bar.style.transform='scaleX('+(h>0?Math.min(1,scrollY/h):0)+')'}
+  addEventListener('scroll',pr,{passive:true});pr();
+  if(reduce)return;
+  setInterval(function(){if(document.hidden)return;var h=document.createElement('div');h.className='fh';h.textContent=['❤','♥','💗'][Math.floor(Math.random()*3)];h.style.left=Math.random()*96+'vw';h.style.fontSize=(.8+Math.random())+'rem';var dd=9+Math.random()*6;h.style.animationDuration=dd+'s';h.style.setProperty('--sx',(Math.random()*80-40)+'px');document.body.appendChild(h);setTimeout(function(){h.remove()},dd*1000)},1900);
+  var lt=0;
+  document.addEventListener('pointermove',function(e){if(e.pointerType==='touch'||e.target.id==='flower')return;var n=Date.now();if(n-lt<70)return;lt=n;var t=document.createElement('div');t.className='tr';t.textContent='♥';t.style.left=e.clientX+'px';t.style.top=e.clientY+'px';t.style.setProperty('--dx',(Math.random()*30-15)+'px');document.body.appendChild(t);setTimeout(function(){t.remove()},1100)});
+  document.addEventListener('pointerdown',function(e){if(e.target.closest&&e.target.closest('button,canvas,summary,input'))return;for(var i=0;i<6;i++){var t=document.createElement('div');t.className='tr tb';t.textContent='♥';t.style.left=e.clientX+'px';t.style.top=e.clientY+'px';var a=Math.PI*2*i/6+Math.random()*.5,r=30+Math.random()*30;t.style.setProperty('--dx',Math.cos(a)*r+'px');t.style.setProperty('--dy',Math.sin(a)*r+'px');document.body.appendChild(t);(function(t){setTimeout(function(){t.remove()},900)})(t)}});
+  var yes=document.getElementById('yes');
+  if(yes)yes.addEventListener('click',function(){
+    var b=yes.getBoundingClientRect(),x0=b.left+b.width/2,y0=b.top+b.height/2,f=document.createElement('div');f.className='flash';document.body.appendChild(f);setTimeout(function(){f.remove()},1400);
+    for(var i=0;i<46;i++){var c=document.createElement('div');c.className='cf';var a=Math.random()*Math.PI*2,r=90+Math.random()*190;c.style.left=x0+'px';c.style.top=y0+'px';c.style.setProperty('--dx',Math.cos(a)*r+'px');c.style.setProperty('--dy',(Math.sin(a)*r-60)+'px');c.style.setProperty('--rot',(Math.random()*720-360)+'deg');c.style.background=['#e0507a','#ff8a5c','#9a5de0','#ffcf5c','#ffb3c8','#c9a6ff'][i%6];document.body.appendChild(c);(function(c){setTimeout(function(){c.remove()},1900)})(c)}
+  });
+})();
+</script>
+</body>
+</html>
